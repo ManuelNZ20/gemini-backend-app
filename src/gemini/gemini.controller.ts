@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post } from '@nestjs/common';
 import { GeminiService } from './gemini.service';
 
 @Controller('gemini')
@@ -7,6 +7,12 @@ export class GeminiController {
 
   @Get()
   getHelloWorld() {
-    return 'Hola Mundo';
+    const apiKey = process.env.GEMINI_API_KEY;
+    return `Hola Mundo ${apiKey}`;
+  }
+
+  @Post('basic-prompt')
+  async basicPrompt() {
+    return await this.geminiService.basicPrompt();
   }
 }
