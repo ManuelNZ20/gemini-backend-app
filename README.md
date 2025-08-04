@@ -31,6 +31,11 @@ $ npm i @nestjs/config
 $ npm i class-transformer class-validator
 ```
 
+```bash
+# Instalación de dependencía para usar Google Gemini API
+$ npm install @google/genai
+```
+
 ## Compile and run the project
 
 ```bash

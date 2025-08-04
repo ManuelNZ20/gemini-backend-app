@@ -1,5 +1,6 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { GeminiService } from './gemini.service';
+import { BasicPromptDto } from './dtos';
 
 @Controller('gemini')
 export class GeminiController {
@@ -12,7 +13,7 @@ export class GeminiController {
   }
 
   @Post('basic-prompt')
-  async basicPrompt() {
-    return await this.geminiService.basicPrompt();
+  async basicPrompt(@Body() basicPromptDto: BasicPromptDto) {
+    return await this.geminiService.basicPrompt(basicPromptDto);
   }
 }
