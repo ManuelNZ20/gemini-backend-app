@@ -26,5 +26,5 @@ export const basicPromptUseCase = async (
       systemInstruction,
     },
   });
-  return response;
+  return response.text;
 };

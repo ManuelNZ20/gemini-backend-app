@@ -36,6 +36,11 @@ $ npm i class-transformer class-validator
 $ npm install @google/genai
 ```
 
+```bash
+# Instalación de dependencia de `desarrollo` para la carga de archivos
+$ npm i -D @types/multer
+```
+
 ## Compile and run the project
 
 ```bash

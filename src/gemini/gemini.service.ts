@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { BasicPromptDto } from './dtos';
 import { GoogleGenAI } from '@google/genai';
-import { basicPromptUseCase } from './use-cases';
+import { basicPromptStreamUseCase, basicPromptUseCase } from './use-cases';
 
 @Injectable()
 export class GeminiService {
@@ -12,5 +12,9 @@ export class GeminiService {
   async basicPrompt(basicPromptDto: BasicPromptDto) {
     const response = await basicPromptUseCase(this.ai, basicPromptDto);
     return response;
+  }
+
+  async basicPromptStream(basicPromptDto: BasicPromptDto) {
+    return basicPromptStreamUseCase(this.ai, basicPromptDto);
   }
 }
